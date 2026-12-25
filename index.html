@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1e7d3">
+<title>الذكاء الاصطناعي واللغة — بحث علمي</title>
+<meta name="description" content="كيف تؤثر أدوات وتطبيقات الذكاء الاصطناعي التوليدي على مهارات التعبير والكتابة الإبداعية باللغة العربية لدى شباب الوطن؟">
+<style>@font-face{font-family:'Amiri';src:url('Amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri';src:url('Amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Ruqaa';src:url('ArefRuqaa-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Ruqaa';src:url('ArefRuqaa-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --paper:#f1e7d3; --paper2:#e9dcc3; --ink:#26201a; --soft:#6b5c4a;
+  --olive:#1f4636; --terra:#a8452a; --rule:#cbb894;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:'Amiri',serif; font-size:17px; line-height:2;
+  padding-bottom:calc(116px + env(safe-area-inset-bottom));
+}
+.paper{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(80% 50% at 15% 0%, rgba(168,69,42,.07), transparent 60%),
+    radial-gradient(70% 40% at 90% 8%, rgba(31,70,54,.07), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,95,60,.035) 0 1px, transparent 1px 4px);
+}
+.hero{position:relative;z-index:1;padding:30px 22px 0}
+.kicker{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--soft);
+  border-top:2px solid var(--olive);border-bottom:1px solid var(--rule);padding:9px 0}
+.kicker .subj{color:var(--terra);font-weight:700}
+h1.title{font-family:'Ruqaa',serif;font-weight:700;font-size:clamp(38px,13vw,58px);line-height:1.5;
+  margin:22px 0 0;color:var(--olive);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.question{margin:12px 0 0;font-size:15.5px;line-height:2.05;color:#3c3229;
+  padding:12px 14px;background:rgba(255,255,255,.42);border-right:3px solid var(--terra);border-radius:1px}
+.facts{display:flex;gap:30px;margin:18px 0 0;padding:0;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:12px;color:var(--soft);letter-spacing:.04em}
+.facts dd{margin:0;font-size:15px;font-weight:700;color:var(--olive)}
+.playAll{display:flex;align-items:center;gap:12px;width:100%;margin:22px 0 0;padding:16px 18px;
+  background:var(--olive);color:#f7f1e4;border:0;border-radius:2px;font-family:'Amiri',serif;
+  font-size:17.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #14302410}
+.playAll .ico{width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #e9c98a}
+.playAll.on .ico{width:10px;height:15px;border:0;border-right:3px solid #e9c98a;border-left:3px solid #e9c98a}
+.playAll .lbl{flex:1;text-align:right}
+.playAll .cnt{font-size:12px;font-weight:400;color:#c8c0a8;letter-spacing:.04em}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;color:var(--terra);font-size:13px}
+.rule i{display:block;width:5px;height:5px;border:1px solid var(--terra);transform:rotate(45deg)}
+.rule i:nth-child(2),.rule i:nth-child(6){width:3px;height:3px;opacity:.6}
+.rule i:nth-child(3),.rule i:nth-child(5){opacity:.4}
+
+.list{position:relative;z-index:1;padding:16px 20px 0;display:flex;flex-direction:column;gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));
+  border:1px solid var(--rule);border-top:2px solid var(--olive);border-radius:2px;padding:15px 15px 12px;
+  box-shadow:0 1px 0 rgba(120,95,60,.10)}
+.card.on{background:linear-gradient(180deg,#fffaf0,rgba(255,255,255,.5));border-top-color:var(--terra)}
+.cHead{display:flex;gap:12px;align-items:flex-start}
+.cNum{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--terra);
+  border-radius:50%;color:var(--terra);font-size:15px;font-weight:700;margin-top:4px}
+.cMeta h2{font-family:'Ruqaa',serif;font-weight:700;font-size:21px;line-height:1.55;margin:0;color:#31281f}
+.cStudent{margin:2px 0 0;font-size:13.5px;color:var(--soft)}
+.cPlay{display:flex;align-items:center;gap:12px;margin:13px 0 0}
+.mini{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;background:#fffaf0;
+  color:var(--terra);border:1px solid var(--rule);border-radius:50%;cursor:pointer;padding:0}
+.card.on .mini{background:var(--terra);color:#fff8ec;border-color:var(--terra)}
+.mini svg{margin-right:1px}
+.miniSeek{flex:1;height:4px;background:#ded0b4;border-radius:2px;overflow:hidden}
+.miniFill{height:100%;width:0;background:var(--olive)}
+.card.on .miniFill{background:var(--terra)}
+.miniTime{font-size:12px;color:var(--soft);min-width:36px;text-align:left;font-variant-numeric:tabular-nums}
+.cText{margin:9px 0 0}
+.cText summary{font-size:13px;color:var(--soft);cursor:pointer;list-style:none}
+.cText summary::-webkit-details-marker{display:none}
+.cText summary::before{content:'◆ ';color:var(--terra);font-size:9px;vertical-align:middle}
+.cText p{margin:11px 0 0;font-size:15.5px;line-height:2.15;color:#3a3026;border-top:1px dashed var(--rule);padding-top:12px}
+
+.foot{position:relative;z-index:1;padding:28px 22px 8px;color:#7a6a55;font-size:12.5px;line-height:1.9}
+.foot p{margin:0}
+.foot .tiny{color:#8d7c63}
+
+.player{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(241,231,211,.96);backdrop-filter:blur(12px);border-top:2px solid var(--olive);
+  box-shadow:0 -6px 20px rgba(80,60,30,.10)}
+
+.pTop{display:flex;align-items:baseline;gap:9px;font-size:12.5px;color:var(--soft);margin-bottom:7px}
+.pNum{color:var(--terra);font-weight:700}
+.pTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:14px;font-weight:700}
+.pTime{font-variant-numeric:tabular-nums;font-size:11.5px}
+.seek{position:relative;height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek::before{content:'';flex:1;height:4px;border-radius:2px;background:#ded0b4}
+.seekFill{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);height:4px;background:var(--terra);border-radius:2px;width:0}
+.pBtns{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:4px}
+.pBtns button{background:none;border:0;color:var(--olive);padding:8px;cursor:pointer;display:grid;place-items:center}
+.pBtns .tog{width:48px;height:48px;border-radius:50%;background:var(--olive);color:#f7f1e4}
+@media (min-width:620px){
+  .hero,.list,.foot{max-width:640px;margin-inline:auto}
+  .list{padding-inline:20px}
+  .player .pTop,.player .seek,.player .pBtns{max-width:640px;margin-inline:auto}
+}
+
+.soon{font-size:13px;color:#7a6a55}
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="kicker"><span class="school">السرو الثانوية بنين — إدارة السرو</span><span class="subj">مادة اللغة العربية</span></div>
+  <h1 class="title">الذكاء الاصطناعي واللغة</h1>
+  <p class="question">كيف تؤثر أدوات وتطبيقات الذكاء الاصطناعي التوليدي على مهارات التعبير والكتابة الإبداعية باللغة العربية لدى شباب الوطن؟</p>
+  <dl class="facts">
+    <div><dt>المجموعة</dt><dd>مجموعة شباب المشروع — خمسة طلاب</dd></div>
+    <div><dt>الإشراف</dt><dd>أ. طارق مدكور</dd></div>
+  </dl>
+  <button class="playAll" id="playAll" type="button">
+    <span class="ico" aria-hidden="true"></span>
+    <span class="lbl">اسمع البحث كامل</span>
+    <span class="cnt" id="playAllCnt">8 مقاطع</span>
+  </button>
+  <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main class="list" id="list"></main>
+
+<footer class="foot">
+  <p>السرو الثانوية بنين — إدارة السرو · مادة اللغة العربية · نظام البكالوريا المصرية — الصف الثاني الثانوي</p>
+  <p class="tiny">مشروع البحث العلمي — مجموعة شباب المشروع — خمسة طلاب</p>
+</footer>
+
+<div class="player" id="player" aria-live="polite">
+  <div class="pTop">
+    <span class="pNum" id="pNum">00</span>
+    <span class="pTitle" id="pTitle">جاهز للتشغيل</span>
+    <span class="pTime" id="pTime">0:00 / 0:00</span>
+  </div>
+  <div class="seek" id="seek" role="slider" aria-label="موضع التشغيل" tabindex="0"><div class="seekFill" id="seekFill"></div></div>
+  <div class="pBtns">
+    <button type="button" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M20 6l-9 6 9 6z"/></svg></button>
+    <button type="button" id="tog" class="tog" aria-label="تشغيل"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path id="togPath" d="M8 5v14l11-7z"/></svg></button>
+    <button type="button" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v14M4 6l9 6-9 6z"/></svg></button>
+  </div>
+</div>
+
+<audio id="au" preload="none"></audio>
+
+<script>
+const DATA = {"sections": [{"n": "00", "title": "مقدمة", "student": "", "text": "مقدمة هذا بحث علمي في مادة اللغة العربية، أعدّه خمسة طلاب من الصف الثاني الثانوي بمدرسة السرو الثانوية بنين، إدارة السرو، في نظام البكالوريا المصرية، تحت إشراف الأستاذ طارق مدكور. عنوان البحث: الذكاء الاصطناعي واللغة. ويجيب البحث عن سؤال واحد كبير: كيف تؤثر أدوات وتطبيقات الذكاء الاصطناعي التوليدي على مهارات التعبير والكتابة الإبداعية باللغة العربية لدى شباب الوطن؟ وقد قسمنا البحث على خمسة أجزاء، لكل طالب جزء وسؤال فرعي: دقة أدوات التدقيق الإملائي والنحوي، وأثر التطبيقات في الثروة اللغوية، والتحديات البلاغية في النصوص التوليدية، والأخلاقيات العلمية للاستخدام، والرؤى المستقبلية لتعليم اللغة العربية. وكل طالب يحكي في قسمه كيف جمع مادته العلمية، وما راجعه مع معلمه، وما وصل إليه من نتائج، وما أنتجه في النهاية، وكيف عرض عمله على زملائه. ثم نختم بالتحليل العام للنتائج، وبالمصادر التي اعتمدنا عليها.", "src": "00.mp3"}, {"n": "01", "title": "دقة أدوات التدقيق الإملائي والنحوي", "student": "عمرو خالد سلامه", "text": "الجزء الأول: دقة أدوات التدقيق الإملائي والنحوي — عمرو خالد سلامه سؤالي في هذا الجزء: إلى أي مدى تنجح أدوات التدقيق الإملائي والنحوي في تصحيح أخطاء اللغة العربية، وأين تتوقف عن التصحيح؟ اخترت هذا السؤال لأنه أول ما يلجأ إليه الطالب حين يكتب، ولأن الأداة قد تمنحه ثقة ليست في محلها. بنيت مادتي على مادة صنعتها بنفسي، لا على مادة نقلتها من كتاب: كتبت عشرين جملة عربية، وأدخلت في كل جملة خطأ واحدًا مقصودًا، ووزعت الأخطاء على أربعة أنواع: أخطاء الهمزة في أول الكلمة ووسطها، وأخطاء التاء المربوطة والتاء المفتوحة، وأخطاء الألف المقصورة والياء في آخر الكلمة، وأخطاء نحوية في الإعراب وعلامات الإعراب. ثم مررت الجمل على أداتين للتدقيق، والثانية تطبيق على الهاتف، وطبقته على نصوص أخرى كتبتها بنفسي، وأخيرًا عرضت الجمل على معلم اللغة العربية في المدرسة ليصححها بقلمه، واعتبرت تصحيحه هو المرجع الذي أقيس عليه. ووضعت لكل جملة بطاقة صغيرة فيها ثلاث خانات: ما كتبته، وما قالته الأداة، وما قاله المعلم. ولو أن الأداة صحيحة في كل الحالات لما احتجنا إلى المعلم، لكن النتيجة كانت غير ذلك. وخرجت من التجربة بملاحظة مهمة: الأداة قوية في الخطأ الذي له شكل واحد، وضعيفة في الخطأ الذي يحتاج إلى فهم معنى الجملة. وأهم ما فيها أن الأدوات لا تكتشف كل الأخطاء، وأن الطالب الذي يعتمد عليها وحدها يظن أن نصه سليم، والحال أن فيه أخطاء في التركيب أو في الترقيم. وأضيف أن السكوت عن الخطأ أخطر من الخطأ نفسه، لأن المرء يدفع صاحبه إلى المراجعة، أما السكوت فيمنحه ثقة بلا سبب.", "src": "01.mp3"}, {"n": "02", "title": "أثر التطبيقات في الثروة اللغوية", "student": "يوسف محمد بدويه", "text": "الجزء الثاني: أثر التطبيقات في الثروة اللغوية — يوسف محمد بدويه سؤالي في هذا الجزء: هل تزيد تطبيقات الذكاء الاصطناعي ثروة الطالب اللغوية، أم تزيد كلماته وتقلل تنوعها؟ اخترت هذا السؤال لأن الثروة اللغوية ليست عدد الكلمات التي يعرفها المرء، بل عدد الكلمات التي يحسن استعمالها في موضعها. صنعت مادتي بنفسي على ثلاث مراحل. في المرحلة الأولى كتبت فقرة من عشر جمل تصف بيت جدي في القرية، وكتبتها بيدي وحدي في دفتر، ثم تركتها يومًا كاملًا دون أن أمسها. في المرحلة الثانية كتبت فقرة ثانية عن الموضوع نفسه، لكني استعنت فيها بتطبيق توليدي، فطلب منه أن يحسن صياغتي بعد أن كتبت أفكاري بنفسي، ثم قبلت بعض ما اقترحه ورفضت بعضه، وسجلت كل تغيير في عمودين متقابلين. في المرحلة الثالثة أخذت نصين مكتوبين لكاتبين معروفين من كتاب القراءة المدرسي، أحدهما مقال وصفي والآخر قصة قصيرة، واستخرجت منهما كل كلمة جديدة علي، لأعرف ما شكل الثروة اللغوية في نص بشري محكم. ثم جمعت الكلمات الجديدة في قائمة واحدة، وكتبت أمام كل كلمة: هل عرفتها من التطبيق أم من الدرس؟ وهذه القائمة هي المادة الأساسية في هذا الجزء. ووضعت للعد قاعدة صريحة: احسب الكلمة مرة واحدة مهما تكررت، وأستثني أدوات الربط وأسماء الإشارة لأنها لا تحمل معنى واحدًا. وبهذه القاعدة صار عندي في كل فقرة رقم واحد يمكن مقارنته برقم الفقرة الأخرى، بدل أن أقارن الطول بالطول. وخرجت بثلاث نتائج: أن التطبيق يزيد عدد الكلمات المألوفة ويقلل الكلمات الخاصة، وأنه يعطي مترادفات كثيرة لكنه لا يعطي كلمة تعيش في مكان ولا تعيش في قاموس؛ وأن الثروة الحقيقية ليست في الكلمات العربية، بل في التعابير التي لا تترجم، والمثل الذي يفهمه أهل البلد وحده، والتشبيه الذي يأتي من عمل الناس لا من المعجم. ومن هذه النتائج خرج حكم: التطبيق يمنح الطالب معجمًا لا يملكه، ولا يمنحه لغة يملكها.", "src": "02.mp3"}, {"n": "03", "title": "التحديات البلاغية في النصوص التوليدية", "student": "يوسف حسني نجا", "text": "الجزء الثالث: التحديات البلاغية في النصوص التوليدية — يوسف حسني نجا سؤالي في هذا الجزء: هل يبلغ النص الذي يولده تطبيق ذكاء اصطناعي مستوى البلاغة العربية، وأين ينكشف أمام نص كتبه إنسان؟ اخترت هذا السؤال لأن الفصاحة ليست البلاغة، والنص قد يكون سليمًا في نحوه كله وهو بلا أثر في قارئه. اخترت موضوعًا واحدًا للطرفين: وصف النيل في وقت الغروب، وطلبت من تطبيق توليدي أن يكتب فقرة وصفية في عشرة أسطر، وطلبت الفقرة نفسها في الطول والموضوع بلا تفاصيل أخرى. وفي المقابل أخذت نصًا أدبيًا من كتاب القراءة المدرسي يصف النيل، وقرأته ثلاث مرات حتى حفظت ترتيبه، ثم كتبت بنفسي فقرة ثالثة، دون أن أنظر إلى نص التطبيق، لأعرف ما أكتبه أنا إذا وقفت وحدي. ووضعت للقراءة أربعة محاور: الصورة، أو التشبيه والاستعارة؛ والجرس، أي السجع والجناس وما يشبه الإيقاع؛ والترتيب، أي التقديم والتأخير والإيجاز؛ وأخيرًا الأثر، أي ما بقي في ذاكرتي بعد القراءة. واستعنت بمصدرين مكتوبين: فصل في كتاب البلاغة المدرسي عن التشبيه والاستعارة، وصفحة في كتاب نقدي عن الصورة في الشعر الحديث. وأضفت اختبارًا صغيرًا رابعًا: طلبت من التطبيق بيتين من الشعر على وزن معين، ثم عرضتهما على معلم اللغة العربية، فقرأهما مرتين وقال إن الوزن يختل في موضع واحد وإن المعنى لا يحتمل الإطالة. وهذه الملاحظة جعلتني أفصل بين ما يقاس بالسمع وما يقاس بالمعنى. وخرجت بثلاث نتائج: أن التطبيق يجيد الصورة المألوفة ويتوقف عندها، فصورة النيل شريان مصر صورة صحيحة لكنها صورة يعرفها كل تلميذ؛ وأنه يستعمل الأدوات البلاغية بلا حساب لأثرها، فيضع المثل في غير موضعه ويكرر الاستعارة حتى تصير خبرًا عاديًا؛ وأن النص البشري يترك فراغًا لم يصفه الكاتب، وترك للقارئ أن يكمل الصورة من ذاكرته، وهذا الفراغ هو ما جعل زملائي يذكرون جمله بعد يوم.", "src": "03.mp3"}, {"n": "04", "title": "الأخلاقيات العلمية للاستخدام", "student": "زياد محمد عبيد", "text": "الجزء الرابع: الأخلاقيات العلمية للاستخدام — زياد محمد عبيد سؤالي في هذا الجزء: ما القواعد الأخلاقية التي يجب أن تحكم استخدام أدوات الذكاء الاصطناعي في الكتابة المدرسية؟ اخترت هذا السؤال لأن المدرسة تعلمنا أن نكتب بأنفسنا، ثم صار في يد كل طالب أداة تكتب عنه، ولم يقل لنا أحد ما حكم هذا. سألت زملائي في الفصل سؤالًا واحدًا: ماذا فعلت حين استعنت بأداة توليدية في واجب؟ وكتبت الإجابات كما قالوها. ثم أجريت مقابلات قصيرة مع ثلاثة معلمين، سألت كل واحد منهم سؤالًا واحدًا: كيف تعرف أن النص ليس من جهد الطالب؟ وما الذي يضايقك فيه: النص نفسه أم إخفاء الاستعانة به؟ وطلبت من معلم اللغة العربية أن يقرأ لي ما تقوله لائحة الأمانة العلمية المدرسية، وكتبت ما تنص عليه وما تسكت عنه. وأخيرًا قرأت شروط الاستخدام في أحد التطبيقات، وتوقفت عند سطر واحد: ما يدخله المستخدم قد يستعمل في تحسين الخدمة. قرأت السطر مرتين، لأنه يعني أن ما أكتبه عن غيري قد يخرج من يدي. ومن المواقف التي كتبها زملائي موقف تكرر أكثر من غيره: طالب أدخل نصًا فيه اسم زميله ورقم هاتفه ليصحح رسالة، ولم يخطر له أنه أخرج بيانات غيره من الباب الذي لا يغلق. وفي المراجعة الأولى كتبت قائمة: لا تنس لغيرك ما لم تكتبه، لا تدخل بيانات غيرك، لا تعتمد على الأداة في الاختبار. وكانت قائمة صحيحة وميتة. فأعدت بناء الجزء على المواقف التي جمعتها، وصنفت كل موقف في ثلاث خانات: ما فعله الطالب، وما كان ينبغي أن يفعل، وهذه الخانة الثالثة هي التي تحتاج إلى حكم أخلاقي لا إلى قاعدة محفوظة. ثم طبقت الحكم على نفسي: راجعت كل فقرة في المشروع وسألت: هل كتبتها أم قبلتها من أداة؟ وكتبت في ورقة مستقلة ما قبلته وما رفضته، ووضعت الورقة في ملف المشروع. وخرجت بثلاث نتائج: أن الأخلاق في هذا الباب ليست منعًا، بل إفصاحًا وحدودًا؛ وأن الإفصاح يجعل النص أمانة، والحدود تجعل ما ليس لي خارج الأداة؛ وأن كل رقم وكل اسم صار جزءًا من عملي، والأمانة العلمية لا تنتهي عند ذكر المصدر، بل تبدأ عند التحقق من كل رقم وكل اسم باسمه.", "src": "04.mp3"}, {"n": "05", "title": "الرؤى المستقبلية لتعليم اللغة العربية", "student": "ادم محمد الطيبي", "text": "الجزء الخامس: الرؤى المستقبلية لتعليم اللغة العربية — ادم محمد الطيبي سؤالي في هذا الجزء: كيف سيتغير تعليم اللغة العربية في السنوات القادمة بعد أن صارت أدوات الذكاء الاصطناعي في هاتف كل طالب؟ اخترت هذا السؤال لأنه يجمع أجزاء المشروع كلها: الدقة، والثروة اللغوية، والبلاغة، والأخلاق. لا يمكنني أن أرى المستقبل، فجمعت آراء من يعيشون المسألة الآن. سألت أربعة معلمين للغة العربية سؤالًا واحدًا: ما الذي ستعلّمونه بعد خمس سنوات كما تعلّمونه اليوم، وما الذي ستتركونه؟ ثم سألت عشرة من زملائي سؤالًا مقابلًا: لو سُمح لك باستخدام الأداة في الامتحان، ماذا كنت ستكتب بيدك؟ وكانت إجاباتهم أصدق مما توقعت، وأكثرها يقول إنه سيكتب أقل ويعتمد أكثر. وقرأت مقالين عن التعليم والذكاء الاصطناعي، أحدهما لمعلم والآخر لباحث في المناهج، ووقفت فيهما على فكرة واحدة تتكرر: أن الخطر ليس في الأداة بل في بقاء التقييم على حاله. وأخيرًا جمعت ما وصل إليه زملائي في أجزائهم: دقة الأدوات، وأثرها في الثروة اللغوية، وحدودها في البلاغة، وشروط الأمانة في الاستخدام. فهذه الأجزاء صارت مادة لهذا الجزء. ولم أكتف بالآراء، فقد قرأت وصفًا لتجربة مدرسية سمحت بالأداة في واجب واحد وطلبت من الطلاب أن يكتبوا ما رفضوه من اقتراحاتها، ووقفت عند نتيجة ذكرها كاتب التجربة: الطلاب رفضوا اقتراحات كثيرة كانوا أقدر على شرح أسبابها. وهذه الجملة صارت أساس توصيتي الثانية. وفي المراجعة الأولى كتبت تنبؤات: ستصير الأداة معلمًا، وستختفي الكتابة باليد، وسيُغيّر الامتحان. وردّ المعلم بأن التنبؤ ليس بحثًا. فأقمت بناء الجزء على السيناريوهات بدل التنبؤات: كتبت ثلاثة سيناريوهات، ووضعت تحت كل واحد الفقرة التي تجعله محتملًا من مادة جمعتها بنفسي. ثم طبقت عليه ما قرأته في المقالين: فكرة أن التقييم هو نقطة التحول، فإن بقي الامتحان يقيس النص وحده، صار كل طالب يستطيع شراء النص. وخرجت بثلاث نتائج: أن الخطر الأكبر ليس على الكتابة بل على القراءة، وأن التقييم سيضطر إلى تغيير موضعه، وأن مهارات القراءة المتأنية والحكم على النص هي التي ستزداد قيمتها.", "src": "05.mp3"}, {"n": "06", "title": "التحليل والنتائج", "student": "", "text": "التحليل العام والنتائج بعد الأجزاء الخمسة نقف على النتيجة الجامعة. أدوات الذكاء الاصطناعي التوليدي دقيقة في الشكل، ضعيفة في المعنى. تصحح الإملاء وتخطئ في التركيب، وتزيد الكلمات المألوفة وتقلل الكلمات الخاصة، وتجيد الصورة المألوفة وتتوقف عندها، وتكتب نصًا سليمًا لا يترك أثرًا. ومن هنا جاءت النتائج الخمس متقاربة: الأداة مساعد لا بديل، والدقة ليست حكمًا على النص، والثروة اللغوية لا تُشترى، والبلاغة اختيار يحتاج إلى قارئ يفهم اختيارًا آخر، والأخلاق إفصاح وحدود لا قائمة ممنوعات. وخرج البحث بحكم عملي واحد: مستقبل تعليم اللغة العربية لا يتوقف على قوة الأدوات بل على موضع التقييم؛ فإن بقي النص النهائي وحده هو ما يُقاس، صارت الأداة غشًا؛ وإن انتقل التقييم إلى الطريق، صارت الأداة مساعدًا. والخطر الحقيقي على القراءة والحكم، وهما المهارتان اللتان لا تُشترى بضغطة.", "src": "06.mp3"}, {"n": "07", "title": "المصادر", "student": "", "text": "المصادر اعتمد البحث على المصادر التي ذكرها أصحاب الأجزاء، وهي كما جاءت في النص: كتاب اللغة العربية المدرسي، وفيه صفحة في النحو عن الهمزة، وصفحة عن علامات الترقيم، وفصل في كتاب البلاغة عن التشبيه والاستعارة؛ وكتاب القراءة المدرسي، وفيه نصان لكاتبين معروفين، أحدهما مقال وصفي والآخر قصة قصيرة؛ ولائحة الأمانة العلمية المدرسية؛ ومقالان عن التعليم والذكاء الاصطناعي، أحدهما لمعلم والآخر لباحث في المناهج؛ ومقابلات أجريناها بأنفسنا مع معلمي اللغة العربية ومع زملائنا في الفصل؛ وشروط استخدام أحد التطبيقات التي قرأناها في الجزء الرابع. ونؤكد أن المواقف والجمل والبطاقات الواردة في الأجزاء من صنع الطلاب أنفسهم، وأن إجابات المعلمين والزملاء نقلناها كما قيلت.", "src": "07.mp3"}]};
+const AU = document.getElementById('au');
+const el = (s,r=document)=>r.querySelector(s);
+const fmt = t => { if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); };
+
+/* build cards */
+const list = el('#list');
+DATA.sections.forEach((sec, i) => {
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.id = 'sec-'+sec.n;
+  card.innerHTML = `
+    <div class="cHead">
+      <span class="cNum">${sec.n}</span>
+      <div class="cMeta">
+        <h2>${sec.title}</h2>
+        ${sec.student ? `<p class="cStudent">${sec.student}</p>` : ''}
+      </div>
+    </div>
+    <div class="cPlay">
+      ${sec.src ? `<button class="mini" type="button" aria-label="تشغيل ${sec.title}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path class="mp" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="miniSeek"><div class="miniFill"></div></div>
+      <span class="miniTime">0:00</span>` : `<span class="soon">المقطع نصي — من غير تسجيل صوتي</span>`}
+    </div>
+    <details class="cText"><summary>نص المقطع</summary><p>${sec.text}</p></details>`;
+  const btn = el('.mini', card);
+  if (btn) btn.addEventListener('click', () => { if(state.i === i) toggle(); else play(i); });
+  list.appendChild(card);
+});
+
+const cards = [...document.querySelectorAll('.card')];
+const state = { i: -1, full: false };
+const PLAY = DATA.sections.map((s,i) => s.src ? i : -1).filter(i => i >= 0);
+const nextPlayable = from => { for(let k=from;k<DATA.sections.length;k++) if(DATA.sections[k].src) return k; return -1; };
+const prevPlayable = from => { for(let k=from;k>=0;k--) if(DATA.sections[k].src) return k; return -1; };
+
+function paint() {
+  cards.forEach((c, k) => {
+    c.classList.toggle('on', k === state.i);
+    const p = el('.mp', c);
+    p.setAttribute('d', (k === state.i && !AU.paused) ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
+  });
+  el('#togPath').setAttribute('d', AU.paused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z');
+  el('#player').classList.toggle('live', state.i > -1);
+  el('.playAll').classList.toggle('on', state.full && !AU.paused);
+}
+
+function play(i, full=false) {
+  if(!DATA.sections[i] || !DATA.sections[i].src) i = nextPlayable(i);
+  if(i < 0) return;
+  const sec = DATA.sections[i];
+  state.i = i; state.full = full;
+  AU.src = sec.src;
+  AU.play().catch(()=>{});
+  el('#pNum').textContent = sec.n;
+  el('#pTitle').textContent = sec.title + (sec.student ? ' — ' + sec.student : '');
+  el('.playAll .lbl').textContent = (full && i === 0) ? 'بيشتغل البحث كامل' : 'اسمع البحث كامل';
+  paint();
+}
+function toggle(){ if(state.i < 0) return play(PLAY[0], true); AU.paused ? AU.play().catch(()=>{}) : AU.pause(); }
+function step(d){ const n = d > 0 ? nextPlayable(state.i + 1) : prevPlayable(state.i - 1); if(n < 0){ AU.pause(); return; } play(n, state.full); }
+
+el('#playAll').addEventListener('click', () => { if(state.full && !AU.paused){ AU.pause(); } else { play(PLAY[0], true); } });
+el('#tog').addEventListener('click', toggle);
+el('#prev').addEventListener('click', () => step(-1));
+el('#next').addEventListener('click', () => step(1));
+
+AU.addEventListener('play', paint); AU.addEventListener('pause', paint);
+AU.addEventListener('loadedmetadata', () => { el('#pTime').textContent = '0:00 / ' + fmt(AU.duration); });
+AU.addEventListener('timeupdate', () => {
+  const pct = AU.duration ? (AU.currentTime/AU.duration*100) : 0;
+  el('#seekFill').style.width = pct + '%';
+  el('#pTime').textContent = fmt(AU.currentTime) + ' / ' + fmt(AU.duration);
+  const c = cards[state.i]; if(c){ el('.miniFill', c).style.width = pct + '%'; el('.miniTime', c).textContent = fmt(AU.currentTime); }
+});
+AU.addEventListener('ended', () => {
+  const nx = state.full ? nextPlayable(state.i + 1) : -1;
+  if(nx >= 0){ play(nx, true); }
+  else { state.full = false; el('.playAll .lbl').textContent = 'اسمع البحث كامل'; paint(); }
+});
+el('#seek').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const pos = Math.min(1, Math.max(0, 1 - x));
+  if(AU.duration) AU.currentTime = pos * AU.duration;
+});
+paint();
+</script>
+</body>
+</html>
